@@ -1,4 +1,4 @@
-import Sandbox from "./module/Sandbox";
+import Sandbox from "./module/RatingApp";
 
 function App() {
   return (

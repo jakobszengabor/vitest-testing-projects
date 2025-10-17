@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { type Review } from "./Sandbox";
+import { type Review } from "./RatingApp";
 
 type ReviewFormProps = {
   onSubmit: (review: Review) => void;
@@ -20,6 +20,7 @@ const ReviewForm = ({ onSubmit }: ReviewFormProps) => {
       setRating("");
       setText("");
       setTextError("");
+      console.log(newReview);
     } else {
       setTextError("Review must be at least 10 characters long");
     }
