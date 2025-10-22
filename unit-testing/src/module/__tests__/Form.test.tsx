@@ -1,12 +1,15 @@
 import { render, screen, logRoles } from "@testing-library/react";
-import { describe, test, expect } from "vitest";
+import { describe, test, expect, vi, beforeEach } from "vitest";
 import Form from "../Form";
 import userEvent from "@testing-library/user-event";
 import List from "../List";
 
 describe("form should be rendered", () => {
   const user = userEvent.setup();
-
+  const mockOnSubmit = vi.fn();
+  beforeEach(() => {
+    mockOnSubmit.mockClear();
+  });
   test("email input should be rendered", async () => {
     const { container } = render(<Form onSubmit={() => {}} />);
     logRoles(container);
@@ -21,7 +24,7 @@ describe("form should be rendered", () => {
   });
 
   test("rating input should be rendered", async () => {
-    render(<Form onSubmit={() => {}} />);
+    render(<Form onSubmit={mockOnSubmit} />);
 
     const ratingInputElement = screen.getByLabelText(/rating/i);
     expect(ratingInputElement).toBeInTheDocument();
@@ -44,7 +47,7 @@ describe("form should be rendered", () => {
   });
 
   test("your review input should be rendered", async () => {
-    render(<Form onSubmit={() => {}} />);
+    render(<Form onSubmit={mockOnSubmit} />);
 
     const yourReviewInputElement = screen.getByLabelText(/your review/i);
     expect(yourReviewInputElement).toBeInTheDocument();
@@ -56,7 +59,7 @@ describe("form should be rendered", () => {
   });
 
   test("should show error message when review less then 10 characters long", async () => {
-    render(<Form onSubmit={() => {}} />);
+    render(<Form onSubmit={mockOnSubmit} />);
     const emailInputElement = screen.getByLabelText(/email/i);
     const ratingInputElement = screen.getByLabelText(/rating/i);
     const yourReviewInputElement = screen.getByLabelText(/your review/i);
@@ -72,7 +75,7 @@ describe("form should be rendered", () => {
   });
 
   test("should show review list after submit the form", async () => {
-    render(<Form onSubmit={() => {}} />);
+    render(<Form onSubmit={mockOnSubmit} />);
     const emailInputElement = screen.getByLabelText(/email/i);
     const ratingInputElement = screen.getByLabelText(/rating/i);
     const yourReviewInputElement = screen.getByLabelText(/your review/i);
@@ -83,6 +86,9 @@ describe("form should be rendered", () => {
     await user.selectOptions(ratingInputElement, "1 star");
     await user.type(yourReviewInputElement, newReview.text);
     await user.click(submitButton);
+
+    expect(mockOnSubmit).toHaveBeenCalledTimes(1);
+    expect(mockOnSubmit).toHaveBeenCalledWith(newReview);
 
     render(<List reviews={[newReview]} />);
     const newReviewEmail = screen.getByText(newReview.email);
@@ -98,7 +104,7 @@ describe("form should be rendered", () => {
   });
 
   test("submit button should be rendered", () => {
-    render(<Form onSubmit={() => {}} />);
+    render(<Form onSubmit={mockOnSubmit} />);
 
     const submitButton = screen.getByRole("button", { name: /submit review/i });
     expect(submitButton).toBeInTheDocument();
