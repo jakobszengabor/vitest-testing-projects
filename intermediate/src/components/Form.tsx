@@ -8,7 +8,6 @@ const Form = ({ onSubmit }: { onSubmit: (item: ItemWithoutId) => void }) => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // typescript will complain if we don't check for empty strings
     if (!title || !description || !category) return;
     onSubmit({ title, description, category });
     setTitle('');
