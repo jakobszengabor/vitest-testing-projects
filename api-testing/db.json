@@ -1,0 +1,15 @@
+{
+  "posts": [
+    {
+      "id": "c9de",
+      "title": "node",
+      "likes": 17,
+      "like": 1
+    },
+    {
+      "id": "e54c",
+      "title": "valami",
+      "likes": 0
+    }
+  ]
+}
